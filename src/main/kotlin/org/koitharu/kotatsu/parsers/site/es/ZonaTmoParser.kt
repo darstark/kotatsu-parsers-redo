@@ -62,7 +62,7 @@ internal class ZonaTmoParser(context: MangaLoaderContext) : PagedMangaParser(
 			MangaState.PAUSED,
 			MangaState.ABANDONED,
 		),
-		availableContentRating = EnumSet.of(ContentRating.SAFE, ContentRating.ADULT),
+		// No content rating: the site hides adult titles only in the browser (hide_adult), the server has no such filter.
 		availableDemographics = EnumSet.of(
 			Demographic.SHOUNEN,
 			Demographic.SHOUJO,
@@ -142,10 +142,6 @@ internal class ZonaTmoParser(context: MangaLoaderContext) : PagedMangaParser(
 					else -> null
 				}
 				if (value != null) append("&status=").append(value)
-			}
-			filter.contentRating.oneOrThrowIfMany()?.let {
-				append("&erotic=")
-				append(if (it == ContentRating.ADULT) "true" else "false")
 			}
 		}
 		val doc = webClient.httpGet(url, getRequestHeaders()).parseHtml()
